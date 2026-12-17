@@ -1,0 +1,35 @@
+/* Colors of the logo (docs/assets/logo.svg): near-black header and buttons, teal for links */
+:root {
+  --md-primary-fg-color: #1f2937;
+  --md-primary-fg-color--light: #4b5563;
+  --md-primary-fg-color--dark: #111827;
+  --md-accent-fg-color: #0f766e;
+  --md-accent-fg-color--transparent: rgba(15, 118, 110, 0.1);
+  --md-typeset-a-color: #0f766e;
+}
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #18181b;
+  --md-primary-fg-color--light: #5eead4;
+  --md-accent-fg-color: #5eead4;
+  --md-accent-fg-color--transparent: rgba(94, 234, 212, 0.15);
+  --md-typeset-a-color: #5eead4;
+}
+/* Pictures: rounded corners, never wider than the text */
+.md-typeset img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+/* Dark: a black shadow disappears on the dark ground, so a thin light edge and a soft glow */
+[data-md-color-scheme="slate"] .md-typeset img {
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.16),
+    0 0 20px 1px rgb(255 255 255 / 0.08);
+}
+/* Dark: the main button light with dark text, so it stands out on the dark page */
+[data-md-color-scheme="slate"] .md-typeset .md-button--primary {
+  background-color: #fafafa;
+  border-color: #fafafa;
+  color: #18181b;
+}

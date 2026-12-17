@@ -1,5 +1,11 @@
+# Documentation as a website: https://firsttris.github.io/kachelwerk/
+# The source is docs/, built with Zensical (.github/workflows/docs.yml), the successor of MkDocs
+# Material; it reads this file as it is (https://zensical.org/docs/setup/basics/).
+# Locally: pip install -r requirements-docs.txt && zensical serve
 site_name: Kachelwerk
-site_description: Lovelace cards for Home Assistant that feel like an app, from the tiles of MUI
+site_description: >-
+  Kachelwerk is a set of 22 Lovelace cards for Home Assistant that feel like an app: shutters you
+  drag like a window, lamps that cast their light into the tile, a thermostat dial, a Ferraris meter.
 site_url: https://firsttris.github.io/kachelwerk/
 repo_url: https://github.com/firsttris/kachelwerk
 repo_name: firsttris/kachelwerk
@@ -7,34 +13,50 @@ edit_uri: edit/main/docs/
 copyright: AGPL-3.0 · © Tristan Teufel and contributors
 # installation.html instead of installation/, as the README links them
 use_directory_urls: false
-exclude_docs: |
-  screenshots/README.md
 
 theme:
   name: material
+  # Preview picture when a link is shared, structured data on the home page (overrides/main.html)
+  custom_dir: overrides
   language: en
   logo: assets/logo.svg
   favicon: assets/logo.svg
+  icon:
+    repo: fontawesome/brands/github
   palette:
+    # Follows the system setting, switchable like Home Assistant's dark mode
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: black
-      accent: teal
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-night
         name: Dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: black
-      accent: teal
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-sunny
         name: Light mode
   features:
+    - navigation.instant
+    - navigation.tracking
     - navigation.sections
     - navigation.top
-    - content.code.copy
+    - navigation.footer
+    - search.suggest
     - search.highlight
+    - content.code.copy
+    - content.action.edit
+    - content.tabs.link
+
+extra_css:
+  - assets/stylesheets/extra.css
+  - assets/stylesheets/startseite.css
+
+plugins:
+  - search
 
 markdown_extensions:
   - admonition
@@ -49,8 +71,15 @@ markdown_extensions:
   - pymdownx.tabbed:
       alternate_style: true
 
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/firsttris/kachelwerk
+      name: Source on GitHub
+
 nav:
-  - Overview: index.md
+  - Start: index.md
+  - Overview: overview.md
   - Installation: installation.md
   - Look and feel: appearance.md
   - Cards:

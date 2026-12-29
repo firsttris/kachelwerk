@@ -66,6 +66,32 @@ test('thermostat: quick steps are sent once', async ({ page }) => {
   expect(sent).toEqual([{ domain: 'climate', service: 'set_temperature', data: { entity_id: 'climate.bad', temperature: 23 } }]);
 });
 
+test('thermostat, compact: a tap opens the dial, which closes again', async ({ page }) => {
+  await openDemo(page);
+  const tile = card(page, 'climate.flur');
+  const dialog = tile.getByRole('dialog');
+  await expect(dialog).toHaveCount(0);
+  await tile.getByRole('button', { name: /Upstairs hallway/ }).click();
+  await expect(dialog).toBeVisible();
+  // Closing right after a step still sends it
+  await dialog.getByRole('button', { name: 'Increase Temperature' }).click();
+  await dialog.getByRole('button', { name: 'Close', exact: true }).click();
+  await expect(dialog).toHaveCount(0);
+  expect(await calls(page)).toContainEqual({
+    domain: 'climate',
+    service: 'set_temperature',
+    data: { entity_id: 'climate.flur', temperature: 20 },
+  });
+  // Escape and a tap beside it close it too
+  await tile.getByRole('button', { name: /Upstairs hallway/ }).click();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await tile.getByRole('button', { name: /Upstairs hallway/ }).click();
+  await expect(dialog).toBeVisible();
+  await page.mouse.click(5, 5);
+  await expect(dialog).toHaveCount(0);
+});
+
 test('aircon: steps, mode, fan, the range and power', async ({ page }) => {
   await openDemo(page);
   const climate = (service: string) =>

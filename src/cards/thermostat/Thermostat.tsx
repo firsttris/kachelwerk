@@ -1,9 +1,11 @@
+import XIcon from '~icons/lucide/x';
 import { Tile, type TileStatus } from '../../components/Tile';
 import { rgba, useEffects } from '../../contexts/EffectsContext';
 import { m } from '../../i18n/messages';
 import { cn } from '../../lib/utils';
 import type { ClimateView } from './climateModel';
 import { ControlButtons } from './ControlButtons';
+import { heatOf, OFF_COLOR } from './heat';
 import { useThermostatState } from './hooks/useThermostatState';
 import { TemperatureDisplay } from './TemperatureDisplay';
 import { ThermostatDial } from './ThermostatDial';
@@ -23,14 +25,9 @@ export interface ThermostatProps {
   onComfort: () => void;
   onEco: () => void;
   onName?: () => void;
+  // In a dialog: a button beside the name closes it
+  onClose?: () => void;
 }
-
-const BOOST_COLOR = '#FF7043';
-// The arc says what the thermostat does: orange while it heats, a cool blue
-// while it holds the temperature, grey when it is off
-const HEATING_COLOR = '#FB923C';
-const IDLE_COLOR = '#38BDF8';
-const OFF_COLOR = '#A1A1AA';
 
 // MUI's ThermostatControl: the dial with target and actual temperature,
 // steps below, power, mode and boost in the dial
@@ -47,16 +44,14 @@ export const Thermostat = ({
   onComfort,
   onEco,
   onName,
+  onClose,
 }: ThermostatProps) => {
   const effects = useEffects();
   const { range, current, humidity, manual, boost, holiday, off } = view;
   const { localTarget, updateLocalTarget, commitTemperatureChange, decreaseTemperature, increaseTemperature } =
     useThermostatState({ targetTemperature: view.target, onCommit: onTemperature, range });
 
-  // Heating: what HA says, else as MUI guesses it (boost, the target above
-  // the room, a radiator's valve open)
-  const demand = !off && (view.heating ?? (boost || localTarget > current || (valve ?? 0) > 0));
-  const color = boost ? BOOST_COLOR : off || localTarget < 5 ? OFF_COLOR : demand ? HEATING_COLOR : IDLE_COLOR;
+  const { demand, color } = heatOf(view, localTarget, valve);
 
   const badge = boost
     ? { text: m.BOOST(), className: 'bg-orange-500/15 text-orange-700 dark:text-orange-300' }
@@ -102,9 +97,22 @@ export const Thermostat = ({
             longer badge (Manual, Window open) or no state while off doesn't
             change the tile's height */}
         <div className="flex w-full min-w-0 flex-col">
-          <button type="button" onClick={onName} className="block w-full text-left" title={name}>
-            <span className="line-clamp-2 text-[15px] leading-snug font-medium break-words">{name}</span>
-          </button>
+          <div className="flex items-start gap-2">
+            <button type="button" onClick={onName} className="block min-w-0 flex-1 text-left" title={name}>
+              <span className="line-clamp-2 text-[15px] leading-snug font-medium break-words">{name}</span>
+            </button>
+            {onClose && (
+              <button
+                type="button"
+                onClick={onClose}
+                className="press relative -mt-1.5 -mr-1.5 flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground after:absolute after:-inset-1 hover:bg-accent hover:text-foreground [&_svg]:size-5"
+                title={m.CLOSE()}
+                aria-label={m.CLOSE()}
+              >
+                <XIcon />
+              </button>
+            )}
+          </div>
           <div className="flex min-h-5 items-center justify-between gap-2">
             <span className="truncate text-xs text-muted-foreground">{kind}</span>
             <span

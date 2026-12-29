@@ -6,6 +6,8 @@ export const english: Record<string, string> = {
   'Bewegung Flur': 'Hallway motion',
   'CO₂ Büro': 'Office CO₂',
   Dachgeschoss: 'Attic',
+  'Flur OG & Anbau': 'Upstairs hallway',
+  Waschküche: 'Laundry room',
   'Deckenlicht Wohnzimmer': 'Living room ceiling',
   Esstisch: 'Dining table',
   Feinstaub: 'Particulate matter',

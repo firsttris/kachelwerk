@@ -107,6 +107,18 @@ export const examples: { config: Record<string, unknown> & { type: string; entit
     ],
   },
   {
+    config: { type: 'custom:kachelwerk-thermostat', entity: 'climate.flur', layout: 'compact' },
+    entities: [
+      entity('climate.flur', 'heat', { friendly_name: 'Flur OG & Anbau', hvac_modes: ['auto', 'heat', 'off'], preset_modes: ['boost', 'none'], preset_mode: 'none', min_temp: 4.5, max_temp: 30.5, target_temp_step: 0.5, current_temperature: 19.1, temperature: 19.5, current_humidity: 57, hvac_action: 'heating' }),
+    ],
+  },
+  {
+    config: { type: 'custom:kachelwerk-thermostat', entity: 'climate.keller', layout: 'compact' },
+    entities: [
+      entity('climate.keller', 'auto', { friendly_name: 'Waschküche', hvac_modes: ['auto', 'heat', 'off'], preset_modes: ['boost', 'none'], preset_mode: 'none', min_temp: 4.5, max_temp: 30.5, target_temp_step: 0.5, current_temperature: 18.4, temperature: 17, current_humidity: 62, hvac_action: 'idle' }),
+    ],
+  },
+  {
     config: { type: 'custom:kachelwerk-aircon', entity: 'climate.klima_wohnzimmer' },
     entities: [
       entity('climate.klima_wohnzimmer', 'cool', { friendly_name: 'Klima Wohnzimmer', hvac_modes: SPLIT_MODES, hvac_action: 'cooling', min_temp: 16, max_temp: 31, target_temp_step: 0.5, current_temperature: 26.4, temperature: 22, target_temp_low: null, target_temp_high: null, current_humidity: 52, fan_modes: ['auto', 'low', 'medium', 'high'], fan_mode: 'auto', swing_modes: ['off', 'vertical', 'horizontal', 'both'], swing_mode: 'vertical', preset_modes: ['none', 'eco', 'boost', 'sleep'], preset_mode: 'none', supported_features: AIRCON }),

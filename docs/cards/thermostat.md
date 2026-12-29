@@ -11,6 +11,7 @@ A dial with the target and the actual temperature. The arc is orange while the r
 - Drag the dial or use − and +; quick steps are sent once, half a second after the last one.
 - In the dial: power off, automatic/manual (`hvac_mode` auto ↔ heat), comfort and eco, and boost, where the thermostat has these presets.
 - The badge shows boost, an open window, holiday (preset `away`), off, or the mode.
+- `layout: compact` is a small tile with the actual temperature and the target, orange while it heats. A tap opens the dial in a dialog; made for a page with many rooms.
 - Range and step come from the entity (`min_temp`, `max_temp`, `target_temp_step`).
 
 ## Options
@@ -19,6 +20,7 @@ A dial with the target and the actual temperature. The arc is orange while the r
 | --- | --- | --- |
 | `entity` | required | The entity the card shows. |
 | `name` |  | Shown instead of the entity's name. |
+| `layout` | `dial` | `dial`, or `compact`: a small tile, a tap opens the dial. |
 | `window_entity` |  | A window contact: the badge and an icon show "window open". |
 | `valve_entity` |  | The valve opening in percent, shown under the name. |
 | `humidity_entity` |  | A humidity sensor, for thermostats without `current_humidity`. |

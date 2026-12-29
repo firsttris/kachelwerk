@@ -7,6 +7,7 @@ const labels: Record<string, [de: string, en: string]> = {
   entities: ['Weitere Tasten', 'More keys'],
   name: ['Name', 'Name'],
   effects: ['Effekte (Leuchten und Bewegung)', 'Effects (glow and motion)'],
+  layout: ['Ansicht (dial: Drehrad, compact: klein, Tippen öffnet das Drehrad)', 'Layout (compact: small, a tap opens the dial)'],
   travel_time: ['Fahrzeit unten → oben (s)', 'Travel time bottom → top (s)'],
   tile: ['Kachel', 'Tile'],
   kind: ['Art', 'Kind'],

@@ -1,3 +1,7 @@
+---
+description: "Floor heating card for Home Assistant: a heating loop that fills with warm water as far as the valve is open, plus the pump."
+---
+
 # Floor heating
 
 `custom:kachelwerk-floor` · for `number`, `sensor`, `input_number`, `switch`, `binary_sensor`

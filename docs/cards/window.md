@@ -1,3 +1,7 @@
+---
+description: "Window card for Home Assistant: contacts and window handles drawn as a window that is closed, tilted or open, with a tamper contact."
+---
+
 # Window
 
 `custom:kachelwerk-window` · for `binary_sensor`, `sensor`

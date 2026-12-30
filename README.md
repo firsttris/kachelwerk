@@ -16,7 +16,7 @@ integration; light and dark with your theme, German and English, one file instal
 [![CI](https://github.com/firsttris/kachelwerk/actions/workflows/ci.yml/badge.svg)](https://github.com/firsttris/kachelwerk/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/firsttris/kachelwerk?logo=github&label=release)](https://github.com/firsttris/kachelwerk/releases/latest)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
-[![Docs](https://img.shields.io/badge/docs-firsttris.github.io%2Fkachelwerk-0f766e?logo=zensical&logoColor=white)](https://firsttris.github.io/kachelwerk/)
+[![Docs](https://img.shields.io/badge/docs-firsttris.github.io%2Fkachelwerk-0f766e?logo=astro&logoColor=white)](https://firsttris.github.io/kachelwerk/)
 [![HACS: custom](https://img.shields.io/badge/HACS-custom-41bdf5?logo=homeassistantcommunitystore&logoColor=white)](https://firsttris.github.io/kachelwerk/installation.html)
 [![Home Assistant 2025.1+](https://img.shields.io/badge/Home%20Assistant-2025.1%2B-18bcf2?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
 
@@ -226,7 +226,8 @@ How a card is built, the demo page, screenshots, animations and releases are und
 | `src/i18n` | Texts of the tiles and the editor's labels, German and English |
 | `demo` | The demo page: every card with a fake `hass` that changes entities as Home Assistant would |
 | `tests` | Playwright: cards clicked through, heights while a scene plays, screenshots and animations |
-| `docs` | The documentation, built with Zensical |
+| `docs` | The documentation |
+| `website` | Builds `docs/` into the documentation site (Astro Starlight) |
 
 ## Contributing
 

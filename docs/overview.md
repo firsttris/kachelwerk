@@ -1,3 +1,7 @@
+---
+description: "All 22 Kachelwerk cards at a glance, with the entities they work with and what they have in common: your theme, your language, safe controls."
+---
+
 # Overview
 
 **Lovelace cards for Home Assistant that feel like an app.**

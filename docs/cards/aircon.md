@@ -1,3 +1,7 @@
+---
+description: "Air conditioner card for Home Assistant climate entities: target or range, modes, fan and swing, with the air drawn in the mode’s color."
+---
+
 # Air conditioner
 
 `custom:kachelwerk-aircon` · for `climate`

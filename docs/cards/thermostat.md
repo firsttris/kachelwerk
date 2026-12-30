@@ -1,3 +1,7 @@
+---
+description: "Thermostat card for Home Assistant climate entities: a dial to drag, presets, window contact and a compact layout for many rooms."
+---
+
 # Thermostat
 
 `custom:kachelwerk-thermostat` · for `climate`

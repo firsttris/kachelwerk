@@ -1,3 +1,7 @@
+---
+description: "Valve card for Home Assistant: valves, irrigation switches and window drives with open, close and stop."
+---
+
 # Valve
 
 `custom:kachelwerk-valve` · for `valve`, `switch`, `input_boolean`, `cover`

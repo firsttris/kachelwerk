@@ -1,3 +1,7 @@
+---
+description: "How the Kachelwerk cards take colors from your Home Assistant theme, how to set glow and motion, and how wide each card is in a sections view."
+---
+
 # Look and feel
 
 ## Theme

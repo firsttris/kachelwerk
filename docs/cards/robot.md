@@ -1,3 +1,7 @@
+---
+description: "Robot card for Home Assistant vacuums and lawn mowers: start, pause, dock, suction and battery while the robot drives its lanes."
+---
+
 # Robot vacuum and lawn mower
 
 `custom:kachelwerk-robot` · for `vacuum`, `lawn_mower`

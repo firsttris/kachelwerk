@@ -1,3 +1,7 @@
+---
+description: "Fan card for Home Assistant: blades that turn with the speed, with presets, oscillation and direction."
+---
+
 # Fan
 
 `custom:kachelwerk-fan` · for `fan`

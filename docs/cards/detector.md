@@ -1,3 +1,7 @@
+---
+description: "Detector card for Home Assistant: smoke, motion, presence, water, rain, mains failure and sirens, red and pulsing on alarm."
+---
+
 # Detector
 
 `custom:kachelwerk-detector` · for `binary_sensor`, `siren`

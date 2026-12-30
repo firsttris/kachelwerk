@@ -49,16 +49,22 @@ build is one file, `dist/kachelwerk.js`.
 A new card: its examples in `demo/examples.ts` (English names in
 `demo/english.ts`), a line in `SHOTS` of `tests/screenshots.spec.ts` and a scene in
 `tests/scenes.ts` (a full row: two cards or one wide one), a page
-in `docs/cards/` and the nav of `mkdocs.yml`, a row in `docs/overview.md` and in the
+in `docs/cards/` and `website/src/nav.ts`, a row in `docs/overview.md` and in the
 README's card gallery.
 
 ## Language
 
-Commit messages in German. README.md, the docs (`docs/`, built with Zensical on
-GitHub Pages; the home page `docs/index.md` is the product page, `overview.md` the
+Commit messages in German. README.md, the docs (`docs/`, built into
+the site on GitHub Pages by `website/`; the home page `docs/index.md` is the product page, `overview.md` the
 cards at a glance) and code comments in English. Texts of
 the tiles in `src/i18n/messages.ts`, German and English, with MUI's keys and
 wording; the editor's labels in `src/i18n/fields.ts`.
+
+## Docs
+
+As much as needed, as little as possible. The start page and the overview exist in English and German
+(`docs/de/`): change both in the same pull request. Every change to Markdown gets the skill
+`.agents/skills/docs-review`.
 
 ## Code style
 

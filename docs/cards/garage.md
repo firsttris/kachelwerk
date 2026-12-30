@@ -1,3 +1,7 @@
+---
+description: "Garage door card for Home Assistant covers: hold to open, tap to close, ventilate or stop, drawn as a sectional door."
+---
+
 # Garage door
 
 `custom:kachelwerk-garage` · for `cover`

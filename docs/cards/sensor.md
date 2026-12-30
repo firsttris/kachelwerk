@@ -1,3 +1,7 @@
+---
+description: "Sensor card for Home Assistant: one value large, with CO₂, particulate matter and soil moisture rated for you."
+---
+
 # Sensor
 
 `custom:kachelwerk-sensor` · for `sensor`, `number`, `input_number`

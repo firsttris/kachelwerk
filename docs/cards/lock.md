@@ -1,3 +1,7 @@
+---
+description: "Lock card for Home Assistant: tap to lock, hold to unlock, slide to open, so a stray tap on the wall tablet never opens the door."
+---
+
 # Lock
 
 `custom:kachelwerk-lock` · for `lock`

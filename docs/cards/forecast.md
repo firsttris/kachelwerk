@@ -1,3 +1,7 @@
+---
+description: "Weather forecast card for Home Assistant: the weather as a moving picture with the coming days or hours."
+---
+
 # Forecast
 
 `custom:kachelwerk-forecast` · for `weather`

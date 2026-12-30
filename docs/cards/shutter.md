@@ -1,3 +1,7 @@
+---
+description: "Shutter card for Home Assistant covers: a window you drag to set the height, slats for venetian blinds, options and YAML."
+---
+
 # Shutter
 
 `custom:kachelwerk-shutter` · for `cover`

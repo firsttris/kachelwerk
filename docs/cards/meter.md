@@ -1,3 +1,7 @@
+---
+description: "Meter card for Home Assistant: a Ferraris electricity meter whose disc turns with the power, or a gas meter with rolls."
+---
+
 # Meter
 
 `custom:kachelwerk-meter` · for `sensor`

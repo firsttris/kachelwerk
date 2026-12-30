@@ -1,3 +1,7 @@
+---
+description: "Presence card for Home Assistant persons and device trackers: who is home, in which zone and since when."
+---
+
 # Presence
 
 `custom:kachelwerk-presence` · for `person`, `device_tracker`

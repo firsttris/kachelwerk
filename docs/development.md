@@ -1,3 +1,7 @@
+---
+description: "Build and test Kachelwerk with Bun: commands, how a card is put together, the demo page, screenshots, animations and releases."
+---
+
 # Development
 
 ```sh

@@ -1,3 +1,7 @@
+---
+description: "Climate sensor card for Home Assistant: temperature, a humidity ring with dew point, and wind, rain and sunshine from a weather station."
+---
+
 # Climate sensor
 
 `custom:kachelwerk-climate-sensor` · for `sensor`, `weather`

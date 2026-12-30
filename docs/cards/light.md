@@ -1,3 +1,7 @@
+---
+description: "Light card for Home Assistant: a pendant lamp casting its cone, as switch, dimmer, color light or socket, with options and YAML."
+---
+
 # Light
 
 `custom:kachelwerk-light` · for `light`, `switch`, `input_boolean`

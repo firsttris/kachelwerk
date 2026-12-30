@@ -1,3 +1,7 @@
+---
+description: "Humidifier card for Home Assistant humidifiers and dehumidifiers: target humidity, mode and power, with mist or drops."
+---
+
 # Humidifier
 
 `custom:kachelwerk-humidifier` · for `humidifier`

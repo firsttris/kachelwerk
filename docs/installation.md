@@ -1,3 +1,7 @@
+---
+description: "Install Kachelwerk with HACS or by hand on Home Assistant 2025.1 or later, add your first card and check that the file is loaded."
+---
+
 # Installation
 
 Kachelwerk needs Home Assistant 2025.1 or later.

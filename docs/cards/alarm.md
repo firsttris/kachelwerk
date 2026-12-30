@@ -1,3 +1,7 @@
+---
+description: "Alarm panel card for Home Assistant: a shield in the color of its state, arm modes and a keypad for the code."
+---
+
 # Alarm panel
 
 `custom:kachelwerk-alarm` · for `alarm_control_panel`

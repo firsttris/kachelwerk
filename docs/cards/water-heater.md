@@ -1,3 +1,7 @@
+---
+description: "Water heater card for Home Assistant: a tank that shows the water temperature, with target, operation mode and away mode."
+---
+
 # Water heater
 
 `custom:kachelwerk-water-heater` · for `water_heater`

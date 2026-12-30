@@ -1,3 +1,7 @@
+---
+description: "Media player card for Home Assistant: the cover blurred behind the tile, play and pause, tracks, volume, source and sound mode."
+---
+
 # Media player
 
 `custom:kachelwerk-media` · for `media_player`

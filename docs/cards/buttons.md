@@ -1,3 +1,7 @@
+---
+description: "Buttons card for Home Assistant: a keypad for buttons, scripts, scenes and automations with short and long press."
+---
+
 # Buttons
 
 `custom:kachelwerk-buttons` · for `button`, `input_button`, `script`, `scene`, `automation`, `event`

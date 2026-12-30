@@ -24,7 +24,7 @@ A pendant lamp in the light's color, as bright as it is dimmed. Which tile an en
 | Socket | switches whose name doesn't sound like a light | a third |
 
 - Tap the tile to toggle, hold it for more-info.
-- A switch at the wall swings the lamp; the light and dimmer tiles also show "at the device".
+- A switch at the wall swings the lamp and shows "at the device" (the color light only swings).
 
 ## Options
 

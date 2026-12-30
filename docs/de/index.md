@@ -29,7 +29,7 @@ was du zu Hause jeden Tag bedienst, mit jeder Integration.</p>
 
 <div class="showcase-shot showcase-shot--hero" markdown>
 ![Kachelwerk-Karten in zwei Abschnitten: Lampen, ein Thermostat-Drehrad, ein Mediaplayer, ein Rollladen, ein Ventilator, ein Farblicht, die Wettervorhersage, eine Alarmanlage, wer zu Hause ist und ein Saugroboter](../screenshots/hero.png#only-light){ width="1044" height="831" }
-![Kachelwerk cards in two sections: lights, a thermostat dial, a media player, a shutter, a fan, a color light, the weather forecast, an alarm panel, who is home and a robot vacuum](../screenshots/hero-dark.png#only-dark){ width="1044" height="831" }
+![Kachelwerk-Karten in zwei Abschnitten: Lampen, ein Thermostat-Drehrad, ein Mediaplayer, ein Rollladen, ein Ventilator, ein Farblicht, die Wettervorhersage, eine Alarmanlage, wer zu Hause ist und ein Saugroboter](../screenshots/hero-dark.png#only-dark){ width="1044" height="831" }
 </div>
 
 <div class="showcase-feature showcase-feature--karten" markdown>
@@ -38,15 +38,15 @@ was du zu Hause jeden Tag bedienst, mit jeder Integration.</p>
 
 ## Ein Fenster zum Ziehen { #a-window-you-drag }
 
-Tippe oder ziehe irgendwo im Fenster, um die Höhe einzustellen; der Rollladen folgt deinem Finger. Nach
-einem Befehl fährt er zum Ziel, statt auf die alte Position zurückzuspringen, die viele Aktoren während der
+Tippe irgendwo ins Fenster, um die Höhe einzustellen, oder ziehe mit der Maus; der Rollladen folgt dem
+Zeiger. Nach einem Befehl fährt er zum Ziel, statt auf die alte Position zurückzuspringen, die viele Aktoren während der
 Fahrt melden. Raffstores bekommen ihre Lamellen.
 
 [Rollladen](../cards/shutter.md)
 </div>
 <div class="showcase-shot" markdown>
 ![Kachelwerk-Rollladenkarten: Rollläden als Fenster, bei 60 % und geschlossen, ein Raffstore mit Lamellen, ein nicht erreichbarer Rollladen ausgegraut; daneben jeweils Hoch, Stopp und Runter](../screenshots/shutter.png#only-light){ width="572" height="507" loading="lazy" }
-![Kachelwerk shutter cards: roller shutters drawn as windows at 60 % and closed, a venetian blind with its slats, an unreachable shutter greyed out; up, stop and down beside each](../screenshots/shutter-dark.png#only-dark){ width="572" height="507" loading="lazy" }
+![Kachelwerk-Rollladenkarten: Rollläden als Fenster, bei 60 % und geschlossen, ein Raffstore mit Lamellen, ein nicht erreichbarer Rollladen ausgegraut; daneben jeweils Hoch, Stopp und Runter](../screenshots/shutter-dark.png#only-dark){ width="572" height="507" loading="lazy" }
 </div>
 </div>
 
@@ -64,7 +64,7 @@ Betriebsart, die Fußbodenheizung füllt ihre Schleife mit warmem Wasser.
 </div>
 <div class="showcase-shot" markdown>
 ![Kachelwerk-Thermostatkarten: vier Drehräder mit Soll- und Ist-Temperatur, orange beim Heizen, mit Boost, blau beim Halten der Komforttemperatur, grau wenn aus](../screenshots/thermostat.png#only-light){ width="572" height="734" loading="lazy" }
-![Kachelwerk thermostat cards: four dials with target and actual temperature, orange while heating, with boost, blue while holding comfort, grey when off](../screenshots/thermostat-dark.png#only-dark){ width="572" height="734" loading="lazy" }
+![Kachelwerk-Thermostatkarten: vier Drehräder mit Soll- und Ist-Temperatur, orange beim Heizen, mit Boost, blau beim Halten der Komforttemperatur, grau wenn aus](../screenshots/thermostat-dark.png#only-dark){ width="572" height="734" loading="lazy" }
 </div>
 </div>
 
@@ -82,7 +82,7 @@ entscheidet, welchen du bekommst.
 </div>
 <div class="showcase-shot" markdown>
 ![Kachelwerk-Zählerkarten: ein Stromzähler, der 1.840 W einspeist, mit Zählerstand, Einspeisung und Scheibe, und ein Gaszähler mit seinen Rollen](../screenshots/meter.png#only-light){ width="572" height="328" loading="lazy" }
-![Kachelwerk meter cards: an electricity meter feeding in 1,840 W with its reading and feed-in registers and the disc, and a gas meter with its rolls](../screenshots/meter-dark.png#only-dark){ width="572" height="328" loading="lazy" }
+![Kachelwerk-Zählerkarten: ein Stromzähler, der 1.840 W einspeist, mit Zählerstand, Einspeisung und Scheibe, und ein Gaszähler mit seinen Rollen](../screenshots/meter-dark.png#only-dark){ width="572" height="328" loading="lazy" }
 </div>
 </div>
 
@@ -100,7 +100,7 @@ abwischt, öffnet nie die Haustür.
 </div>
 <div class="showcase-shot" markdown>
 ![Kachelwerk-Schlosskarten: die Haustür gesperrt, mit Entsperren durch Halten und Öffnen durch Schieben, und eine entsperrte Kellertür mit Sperren-Taste](../screenshots/lock.png#only-light){ width="572" height="280" loading="lazy" }
-![Kachelwerk lock cards: the front door locked, with unlock by press and hold and slide to open, and an unlocked basement door with a lock button](../screenshots/lock-dark.png#only-dark){ width="572" height="280" loading="lazy" }
+![Kachelwerk-Schlosskarten: die Haustür gesperrt, mit Entsperren durch Halten und Öffnen durch Schieben, und eine entsperrte Kellertür mit Sperren-Taste](../screenshots/lock-dark.png#only-dark){ width="572" height="280" loading="lazy" }
 </div>
 </div>
 
@@ -118,7 +118,7 @@ kann.
 </div>
 <div class="showcase-shot" markdown>
 ![Kachelwerk-Mediaplayerkarten: ein Lautsprecher spielt Spotify mit unscharfem Cover dahinter, ein pausierter Fernseher an HDMI 1, ein AV-Receiver mit Quelle und Klangmodus, ein ausgeschaltetes Küchenradio](../screenshots/media.png#only-light){ width="572" height="555" loading="lazy" }
-![Kachelwerk media player cards: a speaker playing Spotify with its cover blurred behind it, a paused TV on HDMI 1, an AV receiver with source and sound mode, a kitchen radio that is off](../screenshots/media-dark.png#only-dark){ width="572" height="555" loading="lazy" }
+![Kachelwerk-Mediaplayerkarten: ein Lautsprecher spielt Spotify mit unscharfem Cover dahinter, ein pausierter Fernseher an HDMI 1, ein AV-Receiver mit Quelle und Klangmodus, ein ausgeschaltetes Küchenradio](../screenshots/media-dark.png#only-dark){ width="572" height="555" loading="lazy" }
 </div>
 </div>
 
@@ -136,7 +136,7 @@ der Akku als kleiner Balken.
 </div>
 <div class="showcase-shot" markdown>
 ![Kachelwerk-Roboterkarten: ein saugender Roboter mit Saugkraft, ein angedockter Wischroboter, ein mähender Mähroboter und einer mit Störung](../screenshots/robot.png#only-light){ width="572" height="408" loading="lazy" }
-![Kachelwerk robot cards: a robot vacuum cleaning with its suction, a docked mop robot, a lawn mower mowing and a mower with an error](../screenshots/robot-dark.png#only-dark){ width="572" height="408" loading="lazy" }
+![Kachelwerk-Roboterkarten: ein saugender Roboter mit Saugkraft, ein angedockter Wischroboter, ein mähender Mähroboter und einer mit Störung](../screenshots/robot-dark.png#only-dark){ width="572" height="408" loading="lazy" }
 </div>
 </div>
 
@@ -215,7 +215,7 @@ Jede Karte weiß, wie breit sie sein möchte, und ordnet sich auf schmalen Karte
 <div markdown>
 **Visueller Editor**
 
-Jede Option lässt sich ohne YAML einstellen; Tippen öffnet die Detailansicht.
+Fast jede Option lässt sich ohne YAML einstellen; Tippen öffnet die Detailansicht.
 </div>
 <div markdown>
 **Eine Datei, keine Cloud**

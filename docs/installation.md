@@ -23,13 +23,13 @@ HACS adds the resource itself and shows new versions as updates.
    type **JavaScript module**.
 4. Reload the page.
 
-After an update, change the URL to `/local/kachelwerk/kachelwerk.js?v=2` (any new value) so browsers
-load the new file.
+> [!NOTE]
+> After an update, change the URL to `/local/kachelwerk/kachelwerk.js?v=2` (any new value), so browsers
+> load the new file.
 
 ## Adding a card
 
-In a dashboard: **Edit → Add card**, search for **Kachelwerk**. The card picker shows every card with a
-preview of one of your entities. Or in YAML:
+In a dashboard: **Edit → Add card**, search for **Kachelwerk**. Or in YAML:
 
 ```yaml
 type: custom:kachelwerk-light
@@ -38,6 +38,7 @@ entity: light.dining_table
 
 ## Check that it is loaded
 
-The browser console shows ` KACHELWERK  0.1.0 ` when the file is loaded. If a card says
-`Custom element doesn't exist: kachelwerk-…`, the resource is missing or the browser still has the old
-page: reload it, or clear the cache.
+The browser console shows ` KACHELWERK ` and the version.
+
+If a card says `Custom element doesn't exist: kachelwerk-…`, the resource is missing or the browser still has
+the old page: reload it, or clear the cache.

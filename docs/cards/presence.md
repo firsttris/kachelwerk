@@ -8,18 +8,14 @@ description: "Presence card for Home Assistant persons and device trackers: who 
 
 ![Presence: people coming and going](../animations/presence.webp){ width="480" }
 
-Who is home: the people of the house in one tile, each with their picture (or initials in a colored
-circle), where they are and for how long. Those at home are green and their picture glows; a ring spreads
-from it when someone comes home.
+Who is home: each person with picture or initials, where they are and for how long.
 
 ## Using it
 
-- `home` is shown as Home, `not_home` as Away; any other state is the zone the person is in (Home
-  Assistant sets the zone's name as the state). Where the zone exists, its name is shown as you wrote it.
-- The time is how long the state has not changed (`last_changed`): "for 25 min", "for 4 hr", "for 2 days".
-- The picture is the person's `entity_picture`, set under **Settings → People**.
-- A tap on a person opens Home Assistant's dialog with the map and the history.
-- With more than one person the header counts who is home. On a wide card the people sit in two columns.
+- `home` is shown as Home, `not_home` as Away, any other state as the zone's name.
+- The time is since the last change (`last_changed`): "for 25 min", "for 4 hr", "for 2 days".
+- Set pictures (`entity_picture`) under **Settings → People**.
+- A tap on a person opens the dialog with map and history.
 
 ## Options
 
@@ -30,7 +26,7 @@ from it when someone comes home.
 | `name` | Presence | The title of the tile. |
 | `effects` | `subtle` | Glow and motion: `off`, `subtle` or `strong`. See [Look and feel](../appearance.md#effects). |
 
-All options can be set in the visual editor too.
+The visual editor sets all options except the `name` of a person in `entities`: that is YAML only. The first person can't be renamed.
 
 ```yaml
 type: custom:kachelwerk-presence

@@ -8,15 +8,16 @@ description: "Thermostat card for Home Assistant climate entities: a dial to dra
 
 ![Thermostat: thermostat in motion](../animations/thermostat.webp){ width="480" }
 
-A dial with the target and the actual temperature. The arc is orange while the room is heated, blue while the thermostat holds the temperature and grey when it is off.
+A dial with the target and actual temperature in °C. Orange: heating; blue: holding the temperature; grey: off.
 
 ## Using it
 
-- Drag the dial or use − and +; quick steps are sent once, half a second after the last one.
-- In the dial: power off, automatic/manual (`hvac_mode` auto ↔ heat), comfort and eco, and boost, where the thermostat has these presets.
+- Drag the dial or use − and +.
+- In the dial, where the thermostat has them: power off, automatic/manual (`hvac_mode` auto ↔ heat), comfort, eco and boost.
 - The badge shows boost, an open window, holiday (preset `away`), off, or the mode.
-- `layout: compact` is a small tile with the actual temperature and the target, orange while it heats. A tap opens the dial in a dialog; made for a page with many rooms.
-- Range and step come from the entity (`min_temp`, `max_temp`, `target_temp_step`).
+- `layout: compact` is a small tile for pages with many rooms; a tap opens the dial in a dialog.
+- Range and step come from the entity (`min_temp`, `max_temp`, `target_temp_step`), limited to 5–30 °C.
+- For a `heat_cool` range (two targets) use the [air conditioner card](aircon.md).
 
 ## Options
 

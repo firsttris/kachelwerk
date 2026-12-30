@@ -8,13 +8,15 @@ description: "Valve card for Home Assistant: valves, irrigation switches and win
 
 ![Valve: valve in motion](../animations/valve.webp){ width="480" }
 
-Things that open and close: a name, a status line and buttons below.
+Valves, irrigation and window drives: a status line and buttons.
 
 ## Using it
 
-- **Valve** (`valve`): open, close and stop.
-- **Irrigation** (a `switch`): water running or closed.
-- **Window drive** (a `cover`, e.g. a skylight): open, close, stop, with its position.
+| Entity | Use | Buttons |
+| --- | --- | --- |
+| `valve` | valve | open, close; stop where it can stop |
+| `switch`, `input_boolean` | irrigation | open, close |
+| `cover` | window drive, e.g. a skylight, with its position | open, close, stop |
 
 ## Options
 

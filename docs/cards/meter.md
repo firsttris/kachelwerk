@@ -8,12 +8,12 @@ description: "Meter card for Home Assistant: a Ferraris electricity meter whose 
 
 ![Meter: meter in motion](../animations/meter.webp){ width="480" }
 
-Electricity as a Ferraris meter whose disc turns with the power, faster the more flows and backwards while you feed in; gas as a diaphragm meter whose last roll turns while gas flows. The tenths are red, as on the real thing.
+Electricity as a Ferraris meter whose disc turns with the power, gas as a diaphragm meter with rolls.
 
 ## Using it
 
-- The main entity is recognized by its unit: W/kW (power), Wh/kWh/MWh (a reading), m³ (gas), m³/h (gas flow).
-- Power is positive while you draw from the grid, negative while you feed in.
+- The unit of the main entity decides: W/kW (power), Wh/kWh/MWh (a reading), m³ (gas), m³/h (gas flow).
+- Power is positive while you draw from the grid, negative while you feed in; the disc then turns backwards.
 - Each reading in `energy` is a register on the meter, `feed_in` one more.
 
 ## Options

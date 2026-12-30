@@ -8,12 +8,12 @@ description: "Detector card for Home Assistant: smoke, motion, presence, water, 
 
 ![Detector: detector in motion](../animations/detector.webp){ width="480" }
 
-Detectors by their device class, calm green, blue while something happens, red and pulsing on alarm.
+Smoke, motion, water and more, by device class: green when calm, blue while something happens, red and pulsing on alarm.
 
 ## Using it
 
-- **Smoke** (also gas, carbon monoxide, heat): a smoke detector seen from below whose LED flashes; on alarm smoke rises. A smoke test button has to be held, it sounds the siren.
-- **Motion** and **presence**: radar waves while something moves, "last 7 min ago" from Home Assistant's last change, the brightness and a detection switch.
+- **Smoke** (also gas, carbon monoxide, heat): the smoke test button has to be held, it sounds the siren.
+- **Motion** and **presence**: the time of the last change, the brightness and a detection switch.
 - **Water** (moisture), **rain** (`kind: rain`), **mains failure** (device class `power`) and **sirens**.
 
 ## Options

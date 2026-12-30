@@ -8,12 +8,12 @@ description: "Floor heating card for Home Assistant: a heating loop that fills w
 
 ![Floor heating: floor in motion](../animations/floor.webp){ width="480" }
 
-One floor heating circuit: the heating loop in the screed fills with warm water as far as its valve is open, warmer and faster the further open, and heat rises off the floor.
+One floor heating circuit: the loop fills with warm water as far as its valve is open.
 
 ## Using it
 
-- A valve opening in percent (0–100) or as a fraction (0–1).
-- A `switch` or `binary_sensor` shows the pump (or another output) with waves while it runs, and a switch where it can be switched.
+- A `number`, `sensor` or `input_number` is the valve opening, in percent (0–100) or as a fraction (0–1).
+- A `switch` or `binary_sensor` shows the pump (or another output), with a switch where it can be switched.
 
 ## Options
 
@@ -22,7 +22,7 @@ One floor heating circuit: the heating loop in the screed fills with warm water 
 | `entity` | required | The entity the card shows. |
 | `name` |  | Shown instead of the entity's name. |
 | `output` | `false` | For a switch: an output, not a pump. |
-| `dew_point_entity` |  | A dew point or humidity alarm, shown as an alarm on the pump. |
+| `dew_point_entity` |  | A dew point or humidity alarm, shown on the pump (only for a `switch` or `binary_sensor` entity). |
 | `effects` | `subtle` | Glow and motion: `off`, `subtle` or `strong`. See [Look and feel](../appearance.md#effects). |
 
 All options can be set in the visual editor too.

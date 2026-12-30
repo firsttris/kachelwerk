@@ -8,18 +8,15 @@ description: "Humidifier card for Home Assistant humidifiers and dehumidifiers: 
 
 ![Humidifier: a humidifier and a dehumidifier at work](../animations/humidifier.webp){ width="480" }
 
-A humidifier with mist rising from its nozzle while it humidifies, or, for the `dehumidifier` device
-class, a cabinet whose tank collects drops while it dries. Sky blue for humidifying, teal for drying,
-grey while idle or off. Below are the target humidity with − and +, the room's humidity and the mode.
+Humidifiers and dehumidifiers (`dehumidifier` device class): target and room humidity, mode and power.
 
 ## Using it
 
-- − and + step the target (`target_humidity_step`, else 1 %); quick steps are sent once, half a second after the last one, in whole percents within `min_humidity` and `max_humidity`.
-- The state line shows what the device does (`action`: humidifying, drying, idle, off); without an action, an entity that is on works as its device class does.
+- − and + step the target (`target_humidity_step`, else 1 %) in whole percents within `min_humidity` and `max_humidity`.
+- The state line shows what the device does (`action`: humidifying, drying, idle, off); without it, a device that is on works as its class does.
 - Without a target the room's humidity (`current_humidity`) is shown large.
-- The mode (`available_modes`, with the `MODES` feature) opens the phone's own picker.
-- The power button uses `humidifier.turn_on` and `humidifier.turn_off`.
-- A tap on the name opens Home Assistant's more-info dialog.
+- The mode (`available_modes`) appears with the `MODES` feature.
+- A tap on the name opens more-info.
 
 ## Options
 

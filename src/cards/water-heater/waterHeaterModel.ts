@@ -43,7 +43,7 @@ export interface WaterHeaterView {
   high: number | null;
   current: number | null;
   limits: TemperatureLimits;
-  // temperature_unit (HA's unit system, state_attributes)
+  // HA's unit system: temperature_unit where the entity has it
   unit: string;
   fahrenheit: boolean;
   // away_mode on/off, null without AWAY_MODE
@@ -87,9 +87,10 @@ export const scaleOf = (limits: TemperatureLimits, fahrenheit: boolean) => {
 // How warm water feels, by °C: 15 (cold tap water) is 0, 60 is 1
 export const warmthOf = (celsius: number) => clamp((celsius - 15) / 45);
 
-export const viewOfWaterHeater =(entity: HassEntity | undefined): WaterHeaterView => {
+export const viewOfWaterHeater =(entity: HassEntity | undefined, systemUnit = '°C'): WaterHeaterView => {
   const mode = entity?.state ?? 'off';
-  const unit = typeof entity?.attributes.temperature_unit === 'string' ? entity.attributes.temperature_unit : '°C';
+  // Older HA versions don't report temperature_unit
+  const unit = typeof entity?.attributes.temperature_unit === 'string' ? entity.attributes.temperature_unit : systemUnit;
   const fahrenheit = unit === '°F';
   const limits = limitsOf(entity, fahrenheit);
   const scale = scaleOf(limits, fahrenheit);

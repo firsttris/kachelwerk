@@ -10,7 +10,14 @@ import { useThermostatState } from '../thermostat/hooks/useThermostatState';
 const stepButton =
   'press flex size-11 shrink-0 items-center justify-center rounded-xl border bg-background/60 hover:bg-accent [&_svg]:size-5';
 
-export const Big = ({ value, color, muted }: { value: number; color: string; muted?: boolean }) => {
+interface BigProps {
+  value: number;
+  unit: string;
+  color: string;
+  muted?: boolean;
+}
+
+export const Big = ({ value, unit, color, muted }: BigProps) => {
   const effects = useEffects();
   return (
     <span
@@ -23,7 +30,7 @@ export const Big = ({ value, color, muted }: { value: number; color: string; mut
       {formatTemperature(value)}
       {/* On a narrow card only the degree sign, so the number fits between − and + */}
       <span className="ml-0.5 align-top text-[clamp(12px,5cqw,16px)] font-medium text-muted-foreground">
-        °<span className="@max-[220px]:hidden">C</span>
+        °<span className="@max-[220px]:hidden">{unit.replace('°', '')}</span>
       </span>
     </span>
   );
@@ -32,6 +39,7 @@ export const Big = ({ value, color, muted }: { value: number; color: string; mut
 interface SingleTargetProps {
   label: string;
   target: number;
+  unit: string;
   range: TemperatureRange;
   color: string;
   onTemperature: (temp: number) => void;
@@ -39,7 +47,7 @@ interface SingleTargetProps {
 
 // One target temperature between − and +; quick steps are sent once (the
 // thermostat's debounce)
-export const SingleTarget = ({ label, target, range, color, onTemperature }: SingleTargetProps) => {
+export const SingleTarget = ({ label, target, unit, range, color, onTemperature }: SingleTargetProps) => {
   const { localTarget, decreaseTemperature, increaseTemperature } = useThermostatState({
     targetTemperature: target,
     onCommit: onTemperature,
@@ -58,7 +66,7 @@ export const SingleTarget = ({ label, target, range, color, onTemperature }: Sin
         <MinusIcon />
       </button>
       <output aria-label={`${m.TARGET_TEMPERATURE()} ${label}`} className="flex min-w-0 justify-center">
-        <Big value={localTarget} color={color} />
+        <Big value={localTarget} unit={unit} color={color} />
       </output>
       <button
         type="button"

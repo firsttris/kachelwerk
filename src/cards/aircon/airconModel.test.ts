@@ -120,6 +120,13 @@ describe('helpers', () => {
     expect(limitsOf(climate('cool'))).toEqual({ min: 7, max: 35, step: 0.5 });
   });
 
+  // HA converts its 7–35 °C to 45–95 °F (climate/entity.py)
+  it('takes HA defaults in °F and a step of 1 there', () => {
+    expect(limitsOf(climate('cool'), '°F')).toEqual({ min: 45, max: 95, step: 1 });
+    expect(limitsOf(climate('cool', { min_temp: 60, max_temp: 86, target_temp_step: 2 }), '°F')).toEqual({ min: 60, max: 86, step: 2 });
+    expect(viewOfAircon(climate('cool'), '°F').unit).toBe('°F');
+  });
+
   it('paces the air by the fan, swings unless off', () => {
     expect(paceOf({ value: 'high', options: [] })).toBeGreaterThan(paceOf({ value: 'low', options: [] }));
     expect(paceOf(null)).toBe(1);

@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { Dialog } from '../../components/Dialog';
 import { useCallService, useMoreInfo } from '../../ha/context';
 import type { CardProps } from '../../ha/defineCard';
-import { type BaseConfig, isUnavailable, nameOf } from '../../ha/types';
+import { type BaseConfig, isUnavailable, nameOf, temperatureUnitOf } from '../../ha/types';
 import {
   boostCall,
   powerOffCall,
@@ -33,8 +33,7 @@ export const ThermostatCard = ({ hass, config }: CardProps<ThermostatConfig>) =>
   const call = useCallService();
   const moreInfo = useMoreInfo();
   const [open, setOpen] = useState(false);
-  // The entity's temperatures are in HA's unit system
-  const unit = hass.config?.unit_system?.temperature ?? '°C';
+  const unit = temperatureUnitOf(hass);
   const view = viewOfClimate(entity, unit);
   const run = ({ service, data }: ServiceCall) => call('climate', service, { entity_id: config.entity, ...data });
 

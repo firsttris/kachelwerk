@@ -29,7 +29,7 @@ export interface AirconProps {
 // mode's color, the target with − and +, the modes, fan and swing below
 export const Aircon = ({ name, view, status, onTemperature, onRange, onMode, onPower, onChoice, onName }: AirconProps) => {
   const effects = useEffects();
-  const { off, tone, current, humidity, limits } = view;
+  const { off, tone, current, humidity, limits, unit } = view;
   const color = TONE_COLOR[tone];
   const range = { ...limits, off: limits.min };
   // What it does now (hvac_action), else the mode
@@ -84,14 +84,14 @@ export const Aircon = ({ name, view, status, onTemperature, onRange, onMode, onP
           <AirconUnit color={color} blowing={view.blowing} off={off} pace={paceOf(view.fan)} swing={swinging(view.swing)} />
           <div className="relative flex w-full flex-col items-center">
             {view.low !== null && view.high !== null ? (
-              <RangeTarget reading={readingLine} low={view.low} high={view.high} range={range} onRange={onRange} />
+              <RangeTarget reading={readingLine} low={view.low} high={view.high} unit={unit} range={range} onRange={onRange} />
             ) : (
               <>
                 {view.target !== null ? (
-                  <SingleTarget label={name} target={view.target} range={range} color={color} onTemperature={onTemperature} />
+                  <SingleTarget label={name} target={view.target} unit={unit} range={range} color={color} onTemperature={onTemperature} />
                 ) : (
                   // No target (off, fan only): the room's temperature
-                  current !== null && <Big value={current} color={color} muted />
+                  current !== null && <Big value={current} unit={unit} color={color} muted />
                 )}
                 {readingLine}
               </>

@@ -39,6 +39,9 @@ export interface BaseConfig {
 export const isUnavailable = (entity: HassEntity | undefined) =>
   !entity || entity.state === 'unavailable' || entity.state === 'unknown';
 
+// The unit HA's climate and water_heater temperatures are in: its unit system
+export const temperatureUnitOf = (hass: Hass) => hass.config?.unit_system?.temperature ?? '°C';
+
 export const nameOf = (config: BaseConfig, entity: HassEntity | undefined) =>
   config.name ?? entity?.attributes.friendly_name ?? config.entity;
 

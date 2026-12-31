@@ -4,4 +4,5 @@ shots/
 *.log
 test-results/
 playwright-report/
-site/
+website/dist/
+website/.astro/

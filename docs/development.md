@@ -1,3 +1,7 @@
+---
+description: "Build and test Kachelwerk with Bun: commands, how a card is put together, the demo page, screenshots, animations and releases."
+---
+
 # Development
 
 ```sh
@@ -9,6 +13,8 @@ bun run build          # dist/kachelwerk.js
 bun run screenshots    # docs/screenshots, light and dark
 bun run animations     # docs/animations, the moving pictures (needs ffmpeg)
 ```
+
+The documentation site is built from `docs/` in `website/`: `bun install`, then `bun run dev` there.
 
 ## How a card is built
 
@@ -34,14 +40,14 @@ would. URL parameters: `only=light,thermostat`, `ids=cover.kueche,…`, `theme=l
 
 ## Screenshots and animations
 
-`tests/screenshots.spec.ts` takes a still of every card, light and dark; the **Update screenshots**
-workflow takes them anew after every change on main. `tests/animations.spec.ts` plays a short scene (`tests/scenes.ts`)
-per card (state changes as Home Assistant reports them, taps on buttons), records it with Chrome's
-screencast and joins the frames with ffmpeg into an animated WebP, as ccu-addon-mui's tile pictures.
-They change on every run, so **Update animations** runs by hand only;
-`ANIMATIONS=shutter,light bun run animations` takes some of them.
-`tests/heights.spec.ts` (part of `bun run test:e2e`) plays the same scenes and fails when a tile
-changes its height on the way, so a dashboard doesn't jump.
+| What | Made by | Runs |
+| --- | --- | --- |
+| Stills, light and dark | `tests/screenshots.spec.ts` | workflow **Update screenshots**, when the look changes on main |
+| Animated WebP per card | `tests/animations.spec.ts` | workflow **Update animations**, by hand: every run changes all of them |
+
+- An animation plays a scene from `tests/scenes.ts`; `ANIMATIONS=shutter,light bun run animations` takes some.
+- `tests/heights.spec.ts` (part of `bun run test:e2e`) plays the same scenes and fails when a tile changes its
+  height, so a dashboard doesn't jump.
 
 ## Releases
 

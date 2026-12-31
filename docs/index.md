@@ -39,8 +39,8 @@ controls of a home, with any integration.</p>
 
 ## A window you drag
 
-Tap or drag anywhere in the window to set the height; the shutter follows your finger. After a
-command it travels to its target instead of jumping back to the old position many actuators report
+Tap anywhere in the window to set the height, or drag with the mouse; the shutter follows the pointer.
+After a command it travels to its target instead of jumping back to the old position many actuators report
 while they move. Venetian blinds get their slats.
 
 [Shutter](cards/shutter.md)
@@ -213,7 +213,7 @@ Every card knows how wide it wants to be and rearranges itself on narrow cards.
 <div markdown>
 **Visual editor**
 
-Every option can be set without YAML; more-info on a tap.
+Almost every option can be set without YAML; more-info on a tap.
 </div>
 <div markdown>
 **One file, no cloud**

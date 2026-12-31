@@ -1,14 +1,18 @@
+---
+description: "Climate sensor card for Home Assistant: temperature, a humidity ring with dew point, and wind, rain and sunshine from a weather station."
+---
+
 # Climate sensor
 
 `custom:kachelwerk-climate-sensor` · for `sensor`, `weather`
 
 ![Climate sensor: climate sensor in motion](../animations/climate-sensor.webp){ width="480" }
 
-The temperature large with a glow in its color, the humidity as a ring with "dry", "comfortable" or "humid" and the dew point, and what a weather station adds.
+Temperature (°C), humidity with "dry", "comfortable" or "humid" and the dew point, and what a weather station adds.
 
 ## Using it
 
-- A temperature sensor with the other sensors named in the YAML.
+- Take a temperature sensor and name the other sensors in the options.
 - A `weather` entity brings temperature, humidity and wind itself.
 - Wind is converted to km/h, sunshine to minutes.
 

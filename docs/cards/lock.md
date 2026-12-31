@@ -1,17 +1,25 @@
+---
+description: "Lock card for Home Assistant: tap to lock, hold to unlock, slide to open, so a stray tap on the wall tablet never opens the door."
+---
+
 # Lock
 
 `custom:kachelwerk-lock` · for `lock`
 
 ![Lock: lock in motion](../animations/lock.webp){ width="480" }
 
-A door with its bolt: green when locked, amber when unlocked. "Open" swings the door and warm light falls through it.
+A door with its bolt: green when locked, amber when unlocked.
 
 ## Using it
 
-- Locking is a tap.
-- Unlocking has to be **held**.
-- Opening the latch (locks with the open feature) has to be **slid** all the way, so wiping the wall tablet never opens the front door.
+| To | Do |
+| --- | --- |
+| Lock | tap |
+| Unlock | **hold** |
+| Open the latch (locks with the open feature) | **slide** all the way, so wiping the wall tablet never opens the door |
+
 - A jammed lock shows a fault.
+- The card sends no code: a lock that requires one needs a default code in Home Assistant.
 
 ## Options
 

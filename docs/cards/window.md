@@ -1,10 +1,14 @@
+---
+description: "Window card for Home Assistant: contacts and window handles drawn as a window that is closed, tilted or open, with a tamper contact."
+---
+
 # Window
 
 `custom:kachelwerk-window` · for `binary_sensor`, `sensor`
 
 ![Window: window in motion](../animations/window.webp){ width="480" }
 
-Window and door contacts and window handles as a picture: the sash tilts in at the top or swings open, fresh air drifts in.
+Window and door contacts and window handles, drawn as a window that is closed, tilted or open.
 
 ## Using it
 

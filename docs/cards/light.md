@@ -1,3 +1,7 @@
+---
+description: "Light card for Home Assistant: a pendant lamp casting its cone, as switch, dimmer, color light or socket, with options and YAML."
+---
+
 # Light
 
 `custom:kachelwerk-light` · for `light`, `switch`, `input_boolean`
@@ -8,15 +12,19 @@
 
 ![Light: color light in motion](../animations/color-light.webp){ width="480" }
 
-A pendant lamp hangs into the tile and, switched on, casts a cone of light in the light's color, as bright as it is dimmed. Which tile an entity gets follows what it can do.
+A pendant lamp in the light's color, as bright as it is dimmed. Which tile an entity gets follows what it can do.
 
 ## Using it
 
-- **Light** (on/off): the lamp, a third of a section wide.
-- **Dimmer** (lights with brightness): the lamp and a brightness bar, half a section.
-- **Color light** (hue or color temperature): brightness, a hue bar and quick colors and whites, a whole section wide.
-- **Socket**: switches whose name doesn't sound like a light get a wall socket with a plug, current running through its cable while on.
-- Tap the tile to toggle; hold it for the entity's more-info dialog. A switch at the wall swings the lamp and shows "at the device".
+| Tile | For | Width in a section |
+| --- | --- | --- |
+| Light | on/off lights | a third |
+| Dimmer | lights with brightness; adds a brightness bar | half |
+| Color light | hue or color temperature; brightness, hue bar, quick colors and whites | whole |
+| Socket | switches whose name doesn't sound like a light | a third |
+
+- Tap the tile to toggle, hold it for more-info.
+- A switch at the wall swings the lamp and shows "at the device" (the color light only swings).
 
 ## Options
 

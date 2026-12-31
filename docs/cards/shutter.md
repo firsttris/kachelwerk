@@ -1,18 +1,23 @@
+---
+description: "Shutter card for Home Assistant covers: a window you drag to set the height, slats for venetian blinds, options and YAML."
+---
+
 # Shutter
 
 `custom:kachelwerk-shutter` · for `cover`
 
 ![Shutter: shutter in motion](../animations/shutter.webp){ width="480" }
 
-Roller shutters, venetian blinds and awnings. The window is the slider: tap or drag anywhere in it to set the height, the shutter follows your finger and the new position is sent once when you let go.
+Roller shutters, venetian blinds and awnings. The window is the slider: set the height right in it.
 
 ## Using it
 
+- Click or drag in the window with a mouse or pen; on touch, tap (a swipe scrolls the page). The position is sent when you let go.
 - Up, stop and down buttons beside the window.
-- After a command the shutter travels to its target at an estimated pace instead of jumping back to the old position many actuators report while they move. Set `travel_time` to your shutter's real travel time for a true-to-life picture.
-- Venetian blinds (covers that can set a tilt position) get a slats control under the name.
+- After a command the shutter travels to its target instead of jumping back to the old position many actuators report while they move. Set `travel_time` to your shutter's real travel time.
+- Venetian blinds (covers with a tilt position) get a slats control under the name.
 - Covers without positions open on a tap in the upper half and close on one in the lower half.
-- Arrow keys, Home and End move a focused window in 5 % steps.
+- On a focused window the arrow keys move in 5 % steps, Home opens and End closes fully.
 
 ## Options
 

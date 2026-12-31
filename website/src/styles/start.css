@@ -1,0 +1,34 @@
+/* What the start page (docs/index.md) needs beyond the package's showcase styles */
+
+/* The pictures are cards, not whole pages: text and picture get the same width */
+.showcase-feature--karten,
+.showcase-feature--karten.showcase-feature--flip {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+@media screen and (max-width: 59.99em) {
+  .showcase-feature--karten,
+  .showcase-feature--karten.showcase-feature--flip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Six cards: three columns on the desktop instead of a half-empty second row */
+@media screen and (min-width: 60em) {
+  .sl-markdown-content .showcase-cards--sechs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Phone: the example wraps instead of scrolling sideways */
+@media screen and (max-width: 29.99em) {
+  .sl-markdown-content .showcase-hero .expressive-code code {
+    white-space: pre-wrap;
+  }
+
+  .sl-markdown-content .showcase-hero .expressive-code .ec-line .code {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    padding-inline-end: 2.5rem;
+  }
+}

@@ -3,7 +3,7 @@ import DropletsIcon from '~icons/lucide/droplets';
 import WindIcon from '~icons/lucide/wind';
 import { useMoreInfo } from '../../ha/context';
 import type { CardProps } from '../../ha/defineCard';
-import { type BaseConfig, type Hass, type HassEntity, isUnavailable, nameOf, numberState } from '../../ha/types';
+import { type BaseConfig, type Hass, type HassEntity, isUnavailable, nameOf, numberState, temperatureUnitOf } from '../../ha/types';
 import { m } from '../../i18n/messages';
 import { formatNumber } from '../../lib/format';
 import { Extra, format } from '../climate-sensor/ClimateSensor';
@@ -40,10 +40,14 @@ const extrasOf = (hass: Hass, config: SensorConfig) => {
   const pm10 = value(config.pm10_entity);
   const temperature = value(config.temperature_entity);
   const humidity = value(config.humidity_entity);
+  // The sensor's own unit, which may differ from HA's unit system
+  const unit =
+    (config.temperature_entity ? hass.states[config.temperature_entity]?.attributes.unit_of_measurement : undefined) ??
+    temperatureUnitOf(hass);
   return [
     pm10 !== undefined && <Extra key="pm10" icon={<WindIcon />} label="PM10" value={`${format(pm10)} µg/m³`} />,
     temperature !== undefined && (
-      <Extra key="t" icon={<ThermometerIcon />} label={m.TEMPERATURE()} value={`${format(temperature)} °C`} />
+      <Extra key="t" icon={<ThermometerIcon />} label={m.TEMPERATURE()} value={`${format(temperature)} ${unit}`} />
     ),
     humidity !== undefined && (
       <Extra key="h" icon={<DropletsIcon />} label={m.HUMIDITY()} value={`${format(humidity, 0)} %`} />

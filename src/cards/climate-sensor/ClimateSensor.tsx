@@ -9,10 +9,13 @@ import { useEffects } from '../../contexts/EffectsContext';
 import { m } from '../../i18n/messages';
 import { cn } from '../../lib/utils';
 import { formatNumber } from '../../lib/format';
+import { fromCelsius, toCelsius } from '../../lib/temperature';
 
 export interface ClimateSensorProps {
   name: string;
   temperature?: number;
+  // The temperature's unit
+  unit: string;
   humidity?: number;
   // km/h
   wind?: number;
@@ -37,6 +40,10 @@ export const dewPoint = (temperature: number, humidity: number) => {
   return (b * gamma) / (a - gamma);
 };
 
+// The same for a temperature in any unit
+export const dewPointIn = (temperature: number, humidity: number, unit: string) =>
+  fromCelsius(dewPoint(toCelsius(temperature, unit), humidity), unit);
+
 export type Comfort = 'dry' | 'comfortable' | 'humid';
 // Indoor air: below 35 % feels dry, above 65 % mould can grow
 export const comfort = (humidity: number): Comfort => (humidity < 35 ? 'dry' : humidity > 65 ? 'humid' : 'comfortable');
@@ -47,7 +54,7 @@ const comfortLabel: Record<Comfort, () => string> = {
   humid: m.AIR_HUMID,
 };
 
-// Cold blue to warm orange, for the glow behind the temperature
+// Cold blue to warm orange (by °C), for the glow behind the temperature
 const temperatureColor = (t: number) => {
   const stops: [number, [number, number, number]][] = [
     [-10, [96, 165, 250]],
@@ -133,6 +140,7 @@ export const Extra = ({
 export const ClimateSensor = ({
   name,
   temperature,
+  unit,
   humidity,
   wind,
   raining,
@@ -143,7 +151,7 @@ export const ClimateSensor = ({
   onName,
 }: ClimateSensorProps) => {
   const effects = useEffects();
-  const [r, g, b] = temperature !== undefined ? temperatureColor(temperature) : [161, 161, 170];
+  const [r, g, b] = temperature !== undefined ? temperatureColor(toCelsius(temperature, unit)) : [161, 161, 170];
   const a = (alpha: number) => Math.min(1, alpha * effects.k);
 
   const extras: ReactNode[] = [];
@@ -204,14 +212,14 @@ export const ClimateSensor = ({
                   ? { textShadow: `0 0 ${18 * effects.k}px rgba(${r},${g},${b},0.45)` }
                   : undefined
               }
-              aria-label={`${m.TEMPERATURE()} ${temperature !== undefined ? `${format(temperature)} °C` : '–'}`}
+              aria-label={`${m.TEMPERATURE()} ${temperature !== undefined ? `${format(temperature)} ${unit}` : '–'}`}
             >
               {temperature !== undefined ? format(temperature) : '–'}
-              <span className="ml-0.5 align-top text-lg font-medium text-muted-foreground">°C</span>
+              <span className="ml-0.5 align-top text-lg font-medium text-muted-foreground">{unit}</span>
             </span>
             {humidity !== undefined && temperature !== undefined && (
               <span className="mt-1.5 text-[13px] text-muted-foreground">
-                {m.DEW_POINT()} {format(dewPoint(temperature, humidity))} °C
+                {m.DEW_POINT()} {format(dewPointIn(temperature, humidity, unit))} {unit}
               </span>
             )}
           </div>

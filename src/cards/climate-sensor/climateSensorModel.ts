@@ -1,4 +1,4 @@
-import { type Hass, type HassEntity, numberAttr, numberState } from '../../ha/types';
+import { type Hass, type HassEntity, numberAttr, numberState, temperatureUnitOf } from '../../ha/types';
 
 export interface ClimateSensorConfigPart {
   entity: string;
@@ -46,10 +46,14 @@ export const readClimate = (hass: Hass, config: ClimateSensorConfigPart) => {
   // A rain sensor is a binary_sensor (raining) or an amount in mm
   const raining = rain?.entity_id.startsWith('binary_sensor.') ? rain.state === 'on' : undefined;
   const rainAmount = rain && raining === undefined ? numberState(rain) : undefined;
+  // A sensor's own unit, which may differ from HA's unit system; a weather
+  // entity names its temperature_unit
+  const ownUnit = weather ? main?.attributes.temperature_unit : unitOf(main);
   const sun = get(config.sunshine_entity);
   const sunshine = numberState(sun);
   return {
     temperature,
+    unit: typeof ownUnit === 'string' ? ownUnit : temperatureUnitOf(hass),
     humidity,
     wind: windValue === undefined ? undefined : toKmh(windValue, windUnit),
     raining,

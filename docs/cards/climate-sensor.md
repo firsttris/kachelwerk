@@ -8,12 +8,13 @@ description: "Climate sensor card for Home Assistant: temperature, a humidity ri
 
 ![Climate sensor: climate sensor in motion](../animations/climate-sensor.webp){ width="480" }
 
-Temperature (°C), humidity with "dry", "comfortable" or "humid" and the dew point, and what a weather station adds.
+Temperature, humidity with "dry", "comfortable" or "humid" and the dew point, and what a weather station adds.
 
 ## Using it
 
 - Take a temperature sensor and name the other sensors in the options.
 - A `weather` entity brings temperature, humidity and wind itself.
+- Temperature and dew point are in the sensor's unit (a `weather` entity's `temperature_unit`), else Home Assistant's.
 - Wind is converted to km/h, sunshine to minutes.
 
 ## Options

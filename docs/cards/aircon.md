@@ -19,7 +19,7 @@ An indoor unit whose air shows what it does: sky blue cools, orange heats, teal 
 - The mode buttons are the entity's `hvac_modes` (without `off`).
 - The power button uses `climate.turn_off`/`turn_on` where supported, else the `hvac_mode` off (and, to turn on, the first of heat_cool, heat, cool).
 - Fan speed, swing, horizontal swing and preset appear where the entity supports them.
-- Range and step come from the entity (`min_temp`, `max_temp`, `target_temp_step`).
+- The range comes from the entity (`min_temp`, `max_temp`).
 
 ## Options
 

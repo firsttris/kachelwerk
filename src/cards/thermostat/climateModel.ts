@@ -1,5 +1,5 @@
 import { type HassEntity, numberAttr } from '../../ha/types';
-import { DEFAULT_RANGE, MAX_TEMP, MIN_TEMP, type TemperatureRange } from './constants';
+import { defaultRangeOf, type TemperatureRange } from './constants';
 
 // What MUI's thermostat tile shows, read from a HA climate entity
 // (homeassistant/components/climate/const.py: HVACMode, HVACAction,
@@ -7,6 +7,8 @@ import { DEFAULT_RANGE, MAX_TEMP, MIN_TEMP, type TemperatureRange } from './cons
 export interface ClimateView {
   target: number;
   current: number;
+  // HA's unit system, which its temperatures are in
+  unit: string;
   humidity?: number;
   range: TemperatureRange;
   off: boolean;
@@ -30,20 +32,22 @@ const listOf = (entity: HassEntity | undefined, key: string): string[] => {
   return Array.isArray(value) ? value.map(String) : [];
 };
 
-// The dial's range: HA's min_temp/max_temp within MUI's 5–30 °C where the
-// device allows it; "off" is the minimum
-export const rangeOf = (entity: HassEntity | undefined): TemperatureRange => {
+// The dial's range: HA's min_temp/max_temp within MUI's 5–30 °C (in °F:
+// 41–86) where the device allows it; "off" is the minimum. HA converts both
+// to its unit system (climate/entity.py, capability_attributes).
+export const rangeOf = (entity: HassEntity | undefined, unit = '°C'): TemperatureRange => {
+  const limits = defaultRangeOf(unit);
   const min = numberAttr(entity, 'min_temp');
   const max = numberAttr(entity, 'max_temp');
-  const step = numberAttr(entity, 'target_temp_step') ?? undefined;
-  if (min === null || max === null || min >= max) return { ...DEFAULT_RANGE, step };
-  const low = Math.max(min, Math.min(MIN_TEMP, max));
-  const high = Math.min(max, Math.max(MAX_TEMP, low + 1));
+  const step = numberAttr(entity, 'target_temp_step') ?? limits.step;
+  if (min === null || max === null || min >= max) return { ...limits, step };
+  const low = Math.max(min, Math.min(limits.min, max));
+  const high = Math.min(max, Math.max(limits.max, low + 1));
   return { min: low, max: high, off: min, step };
 };
 
-export const viewOfClimate = (entity: HassEntity | undefined): ClimateView => {
-  const range = rangeOf(entity);
+export const viewOfClimate = (entity: HassEntity | undefined, unit = '°C'): ClimateView => {
+  const range = rangeOf(entity, unit);
   const modes = listOf(entity, 'hvac_modes');
   const presets = listOf(entity, 'preset_modes');
   const preset = String(entity?.attributes.preset_mode ?? '');
@@ -54,6 +58,7 @@ export const viewOfClimate = (entity: HassEntity | undefined): ClimateView => {
     target: numberAttr(entity, 'temperature') ?? range.off,
     current: numberAttr(entity, 'current_temperature') ?? Number.NaN,
     humidity: humidity === null ? undefined : Math.round(humidity),
+    unit,
     range,
     off,
     manual: entity?.state === 'heat' && modes.includes('auto'),
@@ -80,10 +85,10 @@ export const temperatureCall = (temperature: number): ServiceCall => ({
 
 // Off: HA's hvac_mode off where the entity has it, else the lowest
 // temperature (as MUI sends 4.5 °C)
-export const powerOffCall = (entity: HassEntity | undefined): ServiceCall =>
+export const powerOffCall = (entity: HassEntity | undefined, unit = '°C'): ServiceCall =>
   listOf(entity, 'hvac_modes').includes('off')
     ? { service: 'set_hvac_mode', data: { hvac_mode: 'off' } }
-    : temperatureCall(rangeOf(entity).off);
+    : temperatureCall(rangeOf(entity, unit).off);
 
 export const toggleModeCall = (view: ClimateView): ServiceCall => ({
   service: 'set_hvac_mode',

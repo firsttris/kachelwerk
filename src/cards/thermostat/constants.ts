@@ -20,6 +20,12 @@ export const stepOf = (range: TemperatureRange) => range.step ?? STEP;
 
 export const DEFAULT_RANGE: TemperatureRange = { min: MIN_TEMP, max: MAX_TEMP, off: 4.5 };
 
+// The same in °F, HA's other unit: 5–30 °C is 41–86 °F, and 4.5 °C is 40 °F
+// in the whole degrees HA rounds to, hence also the step of 1.
+export const FAHRENHEIT_RANGE: TemperatureRange = { min: 41, max: 86, off: 40, step: 1 };
+
+export const defaultRangeOf = (unit: string) => (unit === '°F' ? FAHRENHEIT_RANGE : DEFAULT_RANGE);
+
 // As the WebUI's thermostat control (webui.js, iseThermostat): the device's
 // TEMPERATURE_MINIMUM/MAXIMUM (MASTER), within 5-30 °C; "off" is 4.5 °C
 // (offTemp) when the minimum allows it, else the minimum.

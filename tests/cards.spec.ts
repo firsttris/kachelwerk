@@ -92,6 +92,26 @@ test('thermostat, compact: a tap opens the dial, which closes again', async ({ p
   await expect(dialog).toHaveCount(0);
 });
 
+test('thermostat: the dial takes keyboard focus and the arrow keys set the target', async ({ page }) => {
+  await openDemo(page);
+  const dial = card(page, 'climate.bad').getByRole('slider', { name: 'Target Temperature Bathroom thermostat' });
+  await expect(dial).toHaveAttribute('aria-valuetext', '22.0 °C');
+  // Reached with Tab, from the tile's name
+  await card(page, 'climate.bad').getByRole('button', { name: 'Bathroom thermostat' }).focus();
+  await page.keyboard.press('Tab');
+  await expect(dial).toBeFocused();
+  await expect(dial).not.toHaveCSS('outline-style', 'none');
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('ArrowUp');
+  await expect(dial).toHaveAttribute('aria-valuetext', '23.0 °C');
+  await page.waitForTimeout(900);
+  expect(await calls(page)).toContainEqual({
+    domain: 'climate',
+    service: 'set_temperature',
+    data: { entity_id: 'climate.bad', temperature: 23 },
+  });
+});
+
 test('aircon: steps, mode, fan, the range and power', async ({ page }) => {
   await openDemo(page);
   const climate = (service: string) =>

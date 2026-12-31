@@ -13,6 +13,7 @@ A hot water tank that shows the water temperature and the target: for boilers, h
 ## Using it
 
 - − and + step the target (`target_temp_step`, else 0.5 in °C and 1 in °F).
+- Temperatures are in °C or °F as Home Assistant is set.
 - The water's temperature (`current_temperature`) is under the target, or large where there is no target to set.
 - "Heating" means: on and the water below the target, else "Holding temperature" (Home Assistant reports no heating state).
 - The mode buttons are the entity's `operation_list`, without `off`.

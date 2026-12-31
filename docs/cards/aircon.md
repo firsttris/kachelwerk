@@ -12,13 +12,14 @@ An indoor unit whose air shows what it does: sky blue cools, orange heats, teal 
 
 ## Using it
 
-- − and + step the target (`target_temp_step`, else 0.5).
+- − and + step the target (`target_temp_step`, else 0.5 in °C and 1 in °F).
+- Temperatures are in °C or °F as Home Assistant is set.
 - With a range in `heat_cool` (`target_temp_low`/`target_temp_high`): tap "Heat to" or "Cool to", then − and +. The two never pass each other.
 - Without a target (off, often fan only) the room's temperature is shown large.
 - The mode buttons are the entity's `hvac_modes` (without `off`).
 - The power button uses `climate.turn_off`/`turn_on` where supported, else the `hvac_mode` off (and, to turn on, the first of heat_cool, heat, cool).
 - Fan speed, swing, horizontal swing and preset appear where the entity supports them.
-- Range and step come from the entity (`min_temp`, `max_temp`, `target_temp_step`).
+- The range comes from the entity (`min_temp`, `max_temp`).
 
 ## Options
 

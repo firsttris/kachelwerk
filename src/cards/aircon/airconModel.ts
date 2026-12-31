@@ -1,5 +1,5 @@
 import { type HassEntity, numberAttr, supports } from '../../ha/types';
-import { STEP } from '../thermostat/constants';
+import { defaultRangeOf, STEP } from '../thermostat/constants';
 import type { ServiceCall } from '../thermostat/climateModel';
 
 // What the air conditioner tile shows, read from a HA climate entity.
@@ -81,6 +81,8 @@ export interface AirconView {
   low: number | null;
   high: number | null;
   limits: TemperatureLimits;
+  // HA's unit system, which its temperatures are in
+  unit: string;
   current: number | null;
   humidity: number | null;
   fan: Choice | null;
@@ -118,14 +120,15 @@ export const sortModes = (modes: string[]) => {
 };
 
 // min_temp/max_temp are always there (capability_attributes; HA's default
-// is 7–35 °C, DEFAULT_MIN_TEMP/DEFAULT_MAX_TEMP in climate/const.py); the
-// step is target_temp_step where the entity has one, else 0.5 as the
-// thermostat tile steps
-export const limitsOf = (entity: HassEntity | undefined): TemperatureLimits => {
-  const min = numberAttr(entity, 'min_temp') ?? 7;
-  const max = numberAttr(entity, 'max_temp') ?? 35;
-  const step = numberAttr(entity, 'target_temp_step') ?? STEP;
-  return min < max ? { min, max, step } : { min: 7, max: 35, step };
+// is 7–35 °C, DEFAULT_MIN_TEMP/DEFAULT_MAX_TEMP in climate/const.py, which
+// climate/entity.py converts to 45–95 °F). The step is target_temp_step
+// where the entity has one, else as the thermostat tile steps
+export const limitsOf = (entity: HassEntity | undefined, unit = '°C'): TemperatureLimits => {
+  const fallback = unit === '°F' ? { min: 45, max: 95 } : { min: 7, max: 35 };
+  const min = numberAttr(entity, 'min_temp') ?? fallback.min;
+  const max = numberAttr(entity, 'max_temp') ?? fallback.max;
+  const step = numberAttr(entity, 'target_temp_step') ?? defaultRangeOf(unit).step ?? STEP;
+  return min < max ? { min, max, step } : { ...fallback, step };
 };
 
 export const toneOf = (mode: string, action: string | null): Tone => {
@@ -136,7 +139,7 @@ export const toneOf = (mode: string, action: string | null): Tone => {
   return own;
 };
 
-export const viewOfAircon = (entity: HassEntity | undefined): AirconView => {
+export const viewOfAircon = (entity: HassEntity | undefined, unit = '°C'): AirconView => {
   const mode = entity?.state ?? 'off';
   const modes = listOf(entity, 'hvac_modes');
   const off = mode === 'off';
@@ -160,7 +163,8 @@ export const viewOfAircon = (entity: HassEntity | undefined): AirconView => {
     target: single ? target : null,
     low: !single && range ? low : null,
     high: !single && range ? high : null,
-    limits: limitsOf(entity),
+    limits: limitsOf(entity, unit),
+    unit,
     current: numberAttr(entity, 'current_temperature'),
     humidity: numberAttr(entity, 'current_humidity'),
     fan: choiceOf(entity, FEATURE.FAN_MODE, 'fan_mode', 'fan_modes'),

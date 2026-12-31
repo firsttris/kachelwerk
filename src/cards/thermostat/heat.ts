@@ -1,4 +1,5 @@
 import type { ClimateView } from './climateModel';
+import { defaultRangeOf } from './constants';
 
 export const BOOST_COLOR = '#FF7043';
 // The color says what the thermostat does: orange while it heats, a cool
@@ -11,11 +12,11 @@ export const OFF_COLOR = '#A1A1AA';
 // room, a radiator's valve open). The target is the dial's own while it is
 // turned, before HA has it.
 export const heatOf = (
-  { off, heating, boost, current }: Pick<ClimateView, 'off' | 'heating' | 'boost' | 'current'>,
+  { off, heating, boost, current, unit }: Pick<ClimateView, 'off' | 'heating' | 'boost' | 'current' | 'unit'>,
   target: number,
   valve?: number,
 ) => {
   const demand = !off && (heating ?? (boost || target > current || (valve ?? 0) > 0));
-  const color = boost ? BOOST_COLOR : off || target < 5 ? OFF_COLOR : demand ? HEATING_COLOR : IDLE_COLOR;
+  const color = boost ? BOOST_COLOR : off || target < defaultRangeOf(unit).min ? OFF_COLOR : demand ? HEATING_COLOR : IDLE_COLOR;
   return { demand, color };
 };

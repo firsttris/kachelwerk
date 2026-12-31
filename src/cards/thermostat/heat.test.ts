@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BOOST_COLOR, HEATING_COLOR, heatOf, IDLE_COLOR, OFF_COLOR } from './heat';
 
-const view = { off: false, heating: null, boost: false, current: 20 };
+const view = { off: false, heating: null, boost: false, current: 20, unit: '°C' };
 
 describe('heatOf', () => {
   it('takes what HA says over the guess', () => {

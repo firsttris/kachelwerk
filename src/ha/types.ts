@@ -20,6 +20,8 @@ export interface Hass {
   language?: string;
   locale?: { language?: string };
   themes?: { darkMode?: boolean };
+  // HA's unit system (°C or °F)
+  config?: { unit_system?: { temperature?: string } };
   // Forecast card: HA's websocket, for weather/subscribe_forecast
   connection?: HassConnection;
 }
@@ -36,6 +38,9 @@ export interface BaseConfig {
 // Unavailable entity: the device is unreachable (or its integration is down)
 export const isUnavailable = (entity: HassEntity | undefined) =>
   !entity || entity.state === 'unavailable' || entity.state === 'unknown';
+
+// The unit HA's climate and water_heater temperatures are in: its unit system
+export const temperatureUnitOf = (hass: Hass) => hass.config?.unit_system?.temperature ?? '°C';
 
 export const nameOf = (config: BaseConfig, entity: HassEntity | undefined) =>
   config.name ?? entity?.attributes.friendly_name ?? config.entity;

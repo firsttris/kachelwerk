@@ -13,6 +13,7 @@ interface RangeTargetProps {
   reading?: ComponentChildren;
   low: number;
   high: number;
+  unit: string;
   range: TemperatureRange;
   onRange: (low: number, high: number) => void;
 }
@@ -20,12 +21,14 @@ interface RangeTargetProps {
 const End = ({
   label,
   value,
+  unit,
   color,
   selected,
   onSelect,
 }: {
   label: string;
   value: number;
+  unit: string;
   color: string;
   selected: boolean;
   onSelect: () => void;
@@ -34,7 +37,7 @@ const End = ({
     type="button"
     onClick={onSelect}
     aria-pressed={selected}
-    aria-label={`${label} ${formatTemperature(value)} °C`}
+    aria-label={`${label} ${formatTemperature(value)} ${unit}`}
     className={cn(
       'press flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center rounded-xl border border-transparent px-1 py-1 transition-colors',
       // Opaque, so the air streams behind don't run through the figures
@@ -57,7 +60,7 @@ const End = ({
 // heat_cool: heat below the low end, cool above the high one. A tap picks
 // an end, − and + move it; one never passes the other, and both are sent
 // together (climate/services.py wants them as a pair)
-export const RangeTarget = ({ reading, low, high, range, onRange }: RangeTargetProps) => {
+export const RangeTarget = ({ reading, low, high, unit, range, onRange }: RangeTargetProps) => {
   const [end, setEnd] = useState<'low' | 'high'>('high');
   const lowState = useThermostatState({
     targetTemperature: low,
@@ -76,6 +79,7 @@ export const RangeTarget = ({ reading, low, high, range, onRange }: RangeTargetP
         <End
           label={m.HEAT_TO()}
           value={lowState.localTarget}
+          unit={unit}
           color={TONE_COLOR.heat}
           selected={end === 'low'}
           onSelect={() => setEnd('low')}
@@ -83,6 +87,7 @@ export const RangeTarget = ({ reading, low, high, range, onRange }: RangeTargetP
         <End
           label={m.COOL_TO()}
           value={highState.localTarget}
+          unit={unit}
           color={TONE_COLOR.cool}
           selected={end === 'high'}
           onSelect={() => setEnd('high')}

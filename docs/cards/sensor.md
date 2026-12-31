@@ -27,7 +27,7 @@ One value large with its unit, rated where a rating means something.
 | `name` |  | Shown instead of the entity's name. |
 | `kind` | by the device class | `co2`, `pm25`, `soil`, `illuminance` or `plain`. |
 | `pm10_entity` |  | PM10 below the value. |
-| `temperature_entity` |  | Temperature below the value (°C). |
+| `temperature_entity` |  | Temperature below the value, in the sensor's unit. |
 | `humidity_entity` |  | Humidity below the value. |
 | `effects` | `subtle` | Glow and motion: `off`, `subtle` or `strong`. See [Look and feel](../appearance.md#effects). |
 

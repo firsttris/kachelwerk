@@ -1,6 +1,6 @@
 import { useCallService, useMoreInfo } from '../../ha/context';
 import type { CardProps } from '../../ha/defineCard';
-import { type BaseConfig, nameOf } from '../../ha/types';
+import { type BaseConfig, nameOf, temperatureUnitOf } from '../../ha/types';
 import type { ServiceCall } from '../thermostat/climateModel';
 import { WaterHeater } from './WaterHeater';
 import { awayCall, modeCall, powerCall, temperatureCall, viewOfWaterHeater } from './waterHeaterModel';
@@ -11,7 +11,7 @@ export const WaterHeaterCard = ({ hass, config }: CardProps<BaseConfig>) => {
   const entity = hass.states[config.entity];
   const call = useCallService();
   const moreInfo = useMoreInfo();
-  const view = viewOfWaterHeater(entity);
+  const view = viewOfWaterHeater(entity, temperatureUnitOf(hass));
   const run = ({ service, data }: ServiceCall) => call('water_heater', service, { entity_id: config.entity, ...data });
 
   return (

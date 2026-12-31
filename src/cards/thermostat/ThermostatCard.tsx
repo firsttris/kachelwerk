@@ -33,7 +33,9 @@ export const ThermostatCard = ({ hass, config }: CardProps<ThermostatConfig>) =>
   const call = useCallService();
   const moreInfo = useMoreInfo();
   const [open, setOpen] = useState(false);
-  const view = viewOfClimate(entity);
+  // The entity's temperatures are in HA's unit system
+  const unit = hass.config?.unit_system?.temperature ?? '°C';
+  const view = viewOfClimate(entity, unit);
   const run = ({ service, data }: ServiceCall) => call('climate', service, { entity_id: config.entity, ...data });
 
   const window = config.window_entity ? hass.states[config.window_entity] : undefined;
@@ -55,7 +57,7 @@ export const ThermostatCard = ({ hass, config }: CardProps<ThermostatConfig>) =>
     <Thermostat
       {...shown}
       onTemperature={(temp) => run(temperatureCall(temp))}
-      onPowerOff={() => run(powerOffCall(entity))}
+      onPowerOff={() => run(powerOffCall(entity, unit))}
       onToggleMode={() => run(toggleModeCall(view))}
       onToggleBoost={() => run(boostCall(entity, view))}
       onComfort={() => run(presetCall('comfort'))}

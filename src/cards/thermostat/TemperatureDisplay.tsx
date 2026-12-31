@@ -11,6 +11,7 @@ import { formatTemperature } from '../../lib/format';
 interface TemperatureDisplayProps {
   localTarget: number;
   currentTemperature: number;
+  unit: string;
   humidity?: number;
   windowOpen: boolean;
   color: string;
@@ -43,6 +44,7 @@ const Reading = ({ icon, label, value }: { icon: ComponentChildren; label: strin
 export const TemperatureDisplay = ({
   localTarget,
   currentTemperature,
+  unit,
   humidity,
   windowOpen,
   color,
@@ -72,7 +74,7 @@ export const TemperatureDisplay = ({
         style={effects.on ? { textShadow: `0 0 ${18 * effects.k}px ${color}59` } : undefined}
       >
         {formatTemperature(localTarget)}
-        <span className="ml-0.5 align-top text-[clamp(13px,8cqw,18px)] font-medium text-muted-foreground">°C</span>
+        <span className="ml-0.5 align-top text-[clamp(13px,8cqw,18px)] font-medium text-muted-foreground">{unit}</span>
       </div>
       <div className="my-1.5 h-px w-8 bg-border" />
       {/* Icons instead of words: "Luftfeuchte" is wider than the space beside

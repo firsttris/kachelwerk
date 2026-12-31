@@ -20,6 +20,8 @@ export interface Hass {
   language?: string;
   locale?: { language?: string };
   themes?: { darkMode?: boolean };
+  // HA's unit system (°C or °F)
+  config?: { unit_system?: { temperature?: string } };
   // Forecast card: HA's websocket, for weather/subscribe_forecast
   connection?: HassConnection;
 }

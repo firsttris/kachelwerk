@@ -12,7 +12,7 @@ A dial with the target and actual temperature, in °C or °F as Home Assistant i
 
 ## Using it
 
-- Drag the dial or use − and +.
+- Drag the dial or use − and +. With the keyboard: Tab to the dial, then the arrow keys, Home and End.
 - In the dial, where the thermostat has them: power off, automatic/manual (`hvac_mode` auto ↔ heat), comfort, eco and boost.
 - The badge shows boost, an open window, holiday (preset `away`), off, or the mode.
 - `layout: compact` is a small tile for pages with many rooms; a tap opens the dial in a dialog.

@@ -129,6 +129,7 @@ export const Thermostat = ({
             label={name}
             currentTemperature={current}
             localTarget={localTarget}
+            unit={view.unit}
             color={color}
             currentColor={OFF_COLOR}
             demand={demand}

@@ -6,11 +6,13 @@ import { useTemperatureConversion } from './hooks/useTemperatureConversion';
 import { useDragInteraction } from './hooks/useDragInteraction';
 import { useEffects } from '../../contexts/EffectsContext';
 import { m } from '../../i18n/messages';
+import { formatTemperature } from '../../lib/format';
 
 interface ThermostatDialProps {
   label: string;
   currentTemperature: number;
   localTarget: number;
+  unit: string;
   // Color of the target (by temperature, orange while boosting)
   color: string;
   currentColor: string;
@@ -28,6 +30,7 @@ export const ThermostatDial = ({
   label,
   currentTemperature,
   localTarget,
+  unit,
   color,
   currentColor,
   demand,
@@ -79,14 +82,16 @@ export const ThermostatDial = ({
     <svg
       ref={svgRef}
       viewBox="0 0 260 260"
-      tabIndex={0}
+      // Lower case: Preact sets an SVG's attributes as written
+      tabindex={0}
       // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: the dial is drawn, an svg is the slider
       role="slider"
       aria-label={`${m.TARGET_TEMPERATURE()} ${label}`}
       aria-valuemin={range.min}
       aria-valuemax={range.max}
       aria-valuenow={localTarget}
-      className={`absolute inset-0 size-full touch-none overflow-visible select-none ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
+      aria-valuetext={`${formatTemperature(localTarget)} ${unit}`}
+      className={`absolute inset-0 size-full touch-none overflow-visible rounded-full select-none focus-visible:outline-2 focus-visible:outline-ring ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
